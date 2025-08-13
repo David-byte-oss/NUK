@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- GSAP-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.8/ScrollMagic.js" ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/plugins/animation.gsap.min.js" ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.7.1/gsap.js" ></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/plugins/debug.addIndicators.min.js" ></script>
+    <script src="https://use.fontawesome.com/releases/v5.15.4/js/all.js" async data-auto-a11y="true"></script>
+     <!-- GSAP-->
+     <!-- js -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js" ></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js" async ></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.min.js"  integrity="sha384-skAcpIdS7UcVUC05LJ9Dxay8AXcDYfBJqt1CJ85S/CFujBsIzCIv+l9liuYLaMQ/" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css"  rel="stylesheet" integrity="sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU" crossorigin="anonymous">
+     <!-- JS -->
+    <script src="https://use.fontawesome.com/releases/v5.15.4/js/all.js" async data-auto-a11y="true"></script>
+    <link rel="icon" href="imagenes/nav/nk.svg">
+    <title>Nuk Soluciones</title>
+</head>
+<style>
+    .div_inicio_nuk{
+        height: 80vh;
+        align-content: center;
+    }
+    .carousel-inner{
+        border-radius: 30px;
+    }
+    .carousel-item{
+        max-height: 650px;
+    }
+    .carousel-item {
+        transition: -webkit-transform 1s ease-in-out;
+        transition: transform 1s ease-in-out;
+        transition: transform 1s ease-in-out, -webkit-transform 1s ease-in-out
+    }
+    .carousel-indicators [data-bs-target]{
+        width: 10px !important;
+        height: 10px !important;
+        border-radius: 50% !important;
+        background-color: #707070;
+    }
+    .caption_superior{
+        position: absolute;
+        top: 5%;
+        left: 5%
+    }
+    .caption_inferior{
+        position: absolute;
+        bottom: 15%;
+        right: 5%;
+        text-align: -webkit-right;
+        justify-content: flex-end;
+    }
+    .div_productos{
+        padding: 30px;
+        background-color: #ffffff;
+        height: 250px;
+        width: 31%;
+        margin: 0;
+        border-radius: 25px;
+        margin: 10px ;
+        justify-content: center;
+        visibility: hidden;
+    }
+    .div_productos p{
+        color: #000;
+    }
+    .titulo_soluciones{
+        color: #F4632F !important;
+        font-weight: 600;
+    }
+    .logos_productos{
+        width: 60px;
+        aspect-ratio: 1/1;
+    }
+    .swiper{
+      width: 100%;
+      height: 100%;
+    }
+    /* .swiper-wrapper{
+        height: 35vh;
+    } */
+    .swiper-slide {
+      text-align: left;
+      background: #ffffff;
+      display: flex;
+      display: inline-block;
+      padding: 20px;
+      border-radius: 20px;
+      justify-content: center;
+      height: 280px;
+      align-items: center;
+    }
+    .swiper-slide p{
+        color: #000000;
+    }
+    .div_img_servicio{
+        height: 70px;
+    }
+    .swiper-pagination-bullet {
+        background-color: #B5B5B5;
+        opacity: 0.5;
+        width: 10px;
+        height: 10px;
+    }
+    .swiper-pagination-bullet-active {
+        background-color: #BFBFBF;
+        border-color: #707070;
+        opacity: 1;
+    }
+    .swiper-pagination {
+        bottom: -30% !important;
+    }
+    .naranja{
+        color:#F4632F;
+        font-weight: bold;
+    }
+    .bordes_contacto{
+        background: #FFFFFF 0% 0% no-repeat padding-box;
+        border: 1px solid #707070;
+        border-radius: 10px;
+        opacity: 0.76;
+        margin: 7% 0;
+    }
+    .btn_enviar{
+        border: none;
+        background: -webkit-linear-gradient(0deg, var(--color-naranja),var(--color-amarillo) );
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: bold;
+        border-radius: 20px;
+        width: 105px;
+    }
+    input[type=checkbox]:checked {
+        background-color: #00FF00;
+        border-color: #00FF00;
+        color: #00ff00;
+        accent-color: #00ff00;
+    }
+    input[type=checkbox]:focus {
+        border-color: none;
+        box-shadow: 0 1px 1px rgba(229, 103, 23, 0.075)inset, 0 0 8px rgba(255,144,0,0.6);
+        outline: 0 none;
+    }
+    .img_nuk{
+        visibility: hidden;
+    }
+    .img_calidad{
+        width: 100%; 
+        height: 150px;
+    }
+    .img_contacto{
+        border-radius: 30px;
+        max-height: 650px;
+        width: 100%;
+        object-fit: cover;
+    }
+    .div_proceso{
+        position: absolute;
+        width: 100%;
+        top: 15%;
+        visibility: hidden;
+    }
+    .formulario_contacto{
+        bottom: 25%;
+    }
+    .terminos_movil{
+        display: none;
+    }
+    .div_boton_enviar{
+        text-align: justify;
+    }
+    @media (hover: hover) {
+    .btn_enviar:hover{
+        color: #ffffff;
+    }
+    }
+    /* Safari 10.1+ */
+    @media not all and (min-resolution:.001dpcm) {
+     
+    }
+    /* (1920x1080) Full HD Display */
+    @media (min-width: 1920px) and (max-width: 2560px)  {
+        
+    }
+    @media only screen and (max-width: 1200px){
+       
+    }
+    /*laptops*/
+    @media only screen and (max-width: 992px) {
+        .div_productos{
+            width: 50%;
+            justify-content: center;
+        }
+        
+    }
+    /*tablets*/
+    @media only screen and (max-width: 768px) {
+        
+    }
+    @media only screen and (max-width: 600px) {
+        .div_productos{
+            width: 99.99%;
+            margin: 10px 0;
+        }
+        .div_inicio_nuk{
+            height: 40dvh;
+        }
+        .img_nuk{
+            width: 70%;
+        }
+        .carousel-item{
+            height: 600px;
+        }
+        .carousel-item img{
+            height: 100%;
+            object-fit: cover;
+        }
+        .div_productos {
+            visibility: visible;
+        }
+        .swiper-slide{
+            height: 320px;
+        }
+        .swiper-slide p{
+            font-size: 16px;
+        }
+        .img_calidad{
+            height: 100%;
+        }
+        .img_contacto{
+            height: 600px !important;
+        }
+        /* .swiper-pagination {
+            bottom: -9% !important;
+        } */
+        .formulario_contacto{
+            bottom: 6%;
+        }
+        #contacto{
+            height: 600px;
+        }
+        .terminos_web{
+            display:none;
+        }
+        .terminos_movil{
+            display: block;
+            margin: 7% 0;
+        }
+        .bordes_contacto{
+            display: inline-block;
+            margin: 10px 0;
+        }
+        .div_boton_enviar{
+            text-align: center;
+        }
+        .caption_inferior{
+            bottom: 9%;
+        }
+    }
+    @media only screen and (max-width: 375px) {
+        
+    }
+</style>
+<body>
+    <div class="container-fluid g-0" id="navegador"></div>
+    <div class="container">
+        <div class="row  g-0 justify-content-ceneter div_inicio_nuk" >
+            <div class="col-lg-12" style="position: relative;text-align: -webkit-center;">
+                <img src="imagenes/inicio/animacion/nuk.webp" class="img-fluid img_nuk" alt="">
+                <div class="row g-0 justify-content-center div_proceso">
+                    <img src="imagenes/inicio/animacion/nukproceso.svg" class="img-fluid" alt="">
+                </div>
+            </div>
+        </div>
+        <div class="row mb-lg-5 mt-lg-4 g-0 justify-content-center" id="quienessomos">
+            <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+                        aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+                        aria-label="Slide 2"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active" style="position: relative;">
+                        <img src="imagenes/inicio/nuk 01.png" class="d-block w-100" alt="...">
+                        <div class="row g-0 w-100 caption_superior">
+                            <h1>¿Quiénes somos?</h1>
+                            <div class="col-11 col-lg-6">
+                                <h1 class="mt-lg-5" style="color: #F4632F; font-weight: bold;">Transformamos la conexión
+                                    financiera con innovación y seguridad</h1>
+                            </div>
+                        </div>
+                        <div class="row g-0 w-100 caption_inferior">
+                            <div class="col-11 col-lg-6">
+                                <p>Somos <span style="font-weight: bold;"> líderes en la industria</span>, ofreciendo soluciones
+                                    de pago para empresas e instituciones bancarias. Facilitamos nuevos y mejores canales de
+                                    pago adaptados a las <span style="font-weight: bold;">necesidades, exigencias y regulaciones
+                                        del mercado</span> actual. </p>
+                                <p>Contamos con aplicaciones diseñadas específicamente para transformar y conectar a las
+                                    instituciones financieras con los servicios del <span style="font-weight: bold;">Banco de
+                                        México (SPEI, SPID y CEP)</span>.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="imagenes/inicio/nuk 02.png" class="d-block w-100" alt="...">
+                        <div class="row g-0 w-100 caption_superior">
+                            <h1>¿Quiénes somos?</h1>
+                            <div class="col-11 col-lg-6">
+                                <h1 class="mt-lg-5" style="color: #F4632F; font-weight: bold;">Transformamos la conexión
+                                    financiera con innovación y seguridad</h1>
+                            </div>
+                        </div>
+                        <div class="row g-0 w-100 caption_inferior">
+                            <div class="col-11 col-lg-6">
+                                <p>Nuestros servicios no solo cumplen con los más altos estándares de seguridad y adaptabilidad, sino que también garantizan una integración eficiente y efectiva, permitiendo a nuestros clientes optimizar sus operaciones financieras y mejorar la experiencia de sus usuarios. </p>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+            </div>
+        </div>
+        <div class="row g-0 mt-5 mt-lg-0 justify-content-center" id="soluciones">
+            <h2 style="color: #B5B5B5;">Soluciones</h2>
+        </div>
+        <div class="row g-0">
+            <div class="col-5 col-lg-auto">
+                <h3 style="color: #000000;">Aplicativos</h3> 
+            </div>
+            <div class="col-6 col-lg-3">
+                <img src="imagenes/inicio/karpay logo.svg" class="img-fluid" alt="">
+            </div>
+        </div>
+        <div class="row g-0 my-lg-5">
+            <div class=" div_productos p_1">
+                <div class="col-md-12">
+                    <p class="titulo_soluciones">Karpay Instapay</p>
+                </div>
+                <div class="col-md-12">
+                    <p>Procesamiento de pagos inmediatos de forma local y crossborder.</p>
+                </div>
+                <div class="col-md-12">
+                    <img loading="lazy" src="imagenes/inicio/Instapay.svg" class="logos_productos" style="width: 50px; aspect-ratio: 1/1;"  alt="">
+                </div>
+            </div>
+            <div class=" div_productos p_1 " >
+                <div class="col-md-12">
+                    <p class="titulo_soluciones">Karpay SPEI</p>
+                </div>
+                <div class="col-md-12">
+                    <p>Envío y recepción de órdenes de pago a través del SPEI®.</p>
+                </div>
+                <div class="col-md-12">
+                    <img loading="lazy" src="imagenes/inicio/spei.svg"  style="width: 60px; aspect-ratio: 1/1;" class="logos_productos" alt="">
+                </div>
+            </div>
+            <div class=" div_productos p_1">
+                <div class="col-md-12">
+                    <p class="titulo_soluciones">Karpay ampliado</p>
+                </div>
+                <div class="col-md-12">
+                    <p>Segunda instancia del servicio SPEI® que permite la distribución de los pagos recibidos por el SPEI®, para que ambas puedan enviar y recibir pagos de manera simultánea.</p>
+                </div>
+            </div>
+            <div class=" div_productos p_2">
+                <div class="col-md-12">
+                    <p class="titulo_soluciones">Karpay CEP</p>
+                </div>
+                <div class="col-md-12">
+                    <p>Avala un pago hecho vía KARPAY, enviando CDA’s (comprobantes de abono) al Sistema de Comprobantes Electrónicos de Pagos del Banco de México.</p>
+                </div>
+               
+            </div>
+            <div class=" div_productos p_2">
+                <div class="col-md-12">
+                    <p class="titulo_soluciones">Karpay POA-COA (MX/USD)</p>
+
+                </div>
+                <div class="col-md-12">
+                    <p>Aplicativo para uso en contingencia de SPEI®. Su objetivo principal es la generación y carga de archivos de texto en formato POAS o COAS para dar continuidad al negocio.</p>
+                </div>
+                
+            </div>
+            <div class=" div_productos p_2">
+                <div class="col-md-12">
+                    <p class="titulo_soluciones">Karpay USD</p>
+                </div>
+                <div class="col-md-12">
+                    <p>Simula los servicios CEP-SPEI® de Banco de México.</p>
+                </div>
+            </div>
+            <div class=" div_productos p_3">
+                <div class="col-md-12">
+                    <p class="titulo_soluciones">Karpay USD CEP</p>
+                </div>
+                <div class="col-md-12">
+                    <p>Envío de comprobantes de abono al sistema CEP-USD del Banco de México.</p>
+                </div>
+               
+            </div>
+            <div class=" div_productos p_3 ">
+                <div class="col-md-12">
+                    <p class="titulo_soluciones">KarpaySimSPEI</p>
+
+                </div>
+                <div class="col-md-12">
+                    <p>Simula los servicios SPEI® de Banco de México.</p>
+                </div>
+                
+            </div>
+            <div class=" div_productos p_3">
+                <div class="col-md-12">
+                    <p class="titulo_soluciones">Karpay Sim CEP</p>
+                </div>
+                <div class="col-md-12">
+                    <p>Simula los servicios CEP-SPEI® de Banco de México.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-0  justify-content-center" id="productos">
+            <div class="col-lg-12">
+                <img src="imagenes/inicio/nuk_productos.png" class="img-fluid" id="img_productos" style="border-radius: 30px;" alt="">
+            </div>
+        </div>
+
+        <div class="row my-5 my-lg-5 g-0 justify-content-center" id="servicios">
+            <h2 style="color: #B5B5B5;">Servicios</h2>
+        </div>
+
+        <div class="row g-0 my-lg-5" style="position: relative;">
+            <div class="swiper mySwiper_servicios">
+                <div class="swiper-wrapper">
+                  <div class="swiper-slide">
+                    <div class="row g-0">
+                            <div class="col-md-12 div_img_servicio">
+                                <img loading="lazy" src="imagenes/inicio/servicios/gestion.svg" class="logos_productos" alt="">
+                            </div>
+                            <div class="col-md-12 mt-3">
+                                <p><span class="naranja">Gestión de la Administración de la Base Única</span>  de Comercios del proceso de afiliación a los receptores de pago.</p>
+                            </div>
+                    </div>
+                  </div>
+                  <div class="swiper-slide">
+                    <div class="row g-0">
+                        <div class="col-md-12 div_img_servicio">
+                            <img loading="lazy" src="imagenes/inicio/servicios/alarmas.svg" class="logos_productos" alt="">
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <p><span class="naranja">Sistema Nacional de Alertas</span>  Administra las alertas por posible punto compromiso o punto compromiso confirmado</p>
+                        </div>
+                    </div>
+                  </div>
+                  <div class="swiper-slide">
+                    <div class="row g-0">
+                        <div class="col-md-12 div_img_servicio">
+                            <img loading="lazy" src="imagenes/inicio/servicios/capacitacion.svg" class="logos_productos" style="width: 70px;" alt="">
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <p> <span class="naranja">Capacitación</span>  para el cumplimiento de las normativas reguladas por el Banco de México. Actualización de los usuarios con nuestras aplicaciones, en temas de funcionalidad, usabilidad y conocimientos técnicos.</p>
+                        </div>
+                    </div>
+                  </div>
+                  <div class="swiper-slide">
+                    <div class="row g-0">
+                        <div class="col-md-12 div_img_servicio">
+                            <img loading="lazy" src="imagenes/inicio/servicios/consultoria.svg" class="logos_productos" alt="">
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <p> <span class="naranja">Consultoría</span>  de las soluciones referentes de nuestros productos, como: migraciones, soporte en sitio y ejecución de pruebas de certificación. </p>
+                        </div>
+                    </div>
+                  </div>
+                  <div class="swiper-slide">
+                    <div class="row g-0">
+                        <div class="col-md-12 div_img_servicio">
+                            <img loading="lazy" src="imagenes/inicio/servicios/proyectos.svg" class="logos_productos" alt="">
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <p> <span class="naranja">Proyectos de Desarrollo</span> : Nos adaptamos a las necesidades de cada uno de nuestros clientes, lo que permite el desarrollo de nuevas funcionalidades, módulos o integraciones.. </p>
+                        </div>
+                    </div>
+                  </div>
+                  
+    
+                </div>
+                <!-- <div class="swiper-pagination"></div> -->
+
+              </div>
+                <div class="swiper-pagination"></div>
+
+        </div>
+
+        <div class="row g-0 mt-5 my-lg-5">
+            <div class="col-2 col-lg-auto">
+                <img src="imagenes/inicio/calidad.svg" class="img-fluid img_calidad"  alt="">
+            </div>
+            <div class="col-auto col-lg-auto" style="align-content: flex-end; margin-left: 2%;">
+                <h2 style="color: #3A526C;">Normatividad y <br> calidad</h2> 
+            </div>
+        </div>
+
+        <div class="row g-0 mt-5 mt-lg-0">
+            <div class="col-lg-12">
+                <p style="color: #3A526C;font-weight: bold; font-size: 1.3rem;">Nos apegamos a los estándares y mejores prácticas del mercado, contamos con certificaciones que reflejan nuestro <span class="naranja">compromiso con la calidad y seguridad de los servicios</span> .</p>
+            </div>
+        </div>
+
+        <div class="row g-0 mt-5 my-lg-5 justify-content-center" id="contacto" >
+            <div class="col-lg-12" style="position: relative;">
+                <img src="imagenes/inicio/nunk contacto.png" class="img-fluid img_contacto" alt="">
+                <div class="row g-0 w-100 caption_superior">
+                    <h1 style="color: #ffffff; opacity: 0.4;">Contacto</h1>
+                </div> 
+                <div class="row g-0 w-100 caption_inferior formulario_contacto">
+                    <div class="col-lg-4">
+
+                    </div>
+                    <div class="col-11 col-lg-8">
+                        <form action="">
+                            <div class="row g-0" style="justify-content: flex-end">
+                                <div class="col-lg-5">
+                                    <input type="text" class="form-control  bordes_contacto" id="nombre" placeholder="Nombre" maxlength="50" required>
+                                    <input type="text" class="form-control  bordes_contacto" id="nombre" placeholder="Telefono" maxlength="50" required>
+                                    <input type="text" class="form-control  bordes_contacto" id="nombre" placeholder="Correo" maxlength="50" required>
+                                    <div class="form-check terminos_web">
+                                        <input class="form-check-input" style="width: 12px; height: 12px;" type="checkbox" value="" id="flexCheckDefault">
+                                        <label class="form-check-label"  for="flexCheckDefault" style="color: #ffffff;text-align: left; ">
+                                            He leído y acepto los términos de la política de privacidad de datos PRAXIS.
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-1"></div>
+                                <div class="col-lg-5 div_boton_enviar">
+                                    <input type="text" class="form-control  bordes_contacto" id="nombre" placeholder="Empresa" maxlength="50" required>
+                                    
+                                    <textarea name="mensaje" class="form-control  bordes_contacto" id="" cols="30" rows="3" placeholder="Mensaje"></textarea>
+                                    <div class="form-check terminos_movil">
+                                        <input class="form-check-input" style="width: 12px; height: 12px;" type="checkbox" value="" id="flexCheckDefault">
+                                        <label class="form-check-label"  for="flexCheckDefault" style="color: #ffffff;text-align: left; ">
+                                            He leído y acepto los términos de la política de privacidad de datos PRAXIS.
+                                        </label>
+                                    </div>
+                                    <a href="mailto:mailto:contacto@nukpro.com.mx">
+                                        <button type="button" class="g-recaptcha btn btn_enviar" id="btn_enviar" name="btn_enviar"
+                                        >Contacto</button>
+                                    </a>
+                                   
+                                </div>
+    
+                            </div>
+
+                         
+                        </form>
+                    </div>
+                    
+                </div> 
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+        <div class="container g-0" id="footer"></div>
+
+
+    </div>
+
+   
+    
+
+</body>
+<script>
+    $("#navegador").load("navbar.html");
+    $("#footer").load("footer.html");
+    // $('.carousel').carousel({
+    //     interval: 4000
+    // });
+    var swiper = new Swiper(".mySwiper_servicios", {
+      slidesPerView: 3,
+      spaceBetween: 30,
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      breakpoints: {
+            375: {
+                slidesPerView: 1.2,
+                spaceBetween: 10,
+
+            },
+            576: {
+                slidesPerView: 1.2,
+                spaceBetween: 10,
+
+            },
+            776:{
+                slidesPerView: 2,
+                spaceBetween: 30,
+            },
+            992: {
+                slidesPerView: 3,
+                spaceBetween: 30,
+            }
+        }
+    });
+    // const myCarouselElement2 = document.querySelector('#carouselExampleCaptions')
+    // const carousel2 = new bootstrap.Carousel(myCarouselElement2, {
+    //     interval: 2000
+    // })
+
+    var prevScrollpos = window.pageYOffset;
+    window.onscroll = function() {
+        var currentScrollPos = window.pageYOffset;
+        if (prevScrollpos > currentScrollPos) {
+            document.getElementById("navegador").style.top = "0";
+        } else {
+            document.getElementById("navegador").style.top = "-75px";
+        }
+        prevScrollpos = currentScrollPos;
+    }
+//ANIMACION NUK PROCESO INICIO
+    var controller = new ScrollMagic.Controller();
+    var tween= gsap.timeline();
+    const tiempo = 1;
+    tween.add(TweenMax.to($(".img_nuk"), 2, {autoAlpha:1}));
+    tween.add(TweenMax.to($(".div_proceso"), 3, {autoAlpha:1}));
+    var scene = new ScrollMagic.Scene({
+			// triggerElement: "#trigger1",
+            // duration: "200",
+            triggerHook:0
+		})
+	.setTween(tween) // trigger a TweenMax.to tween
+	// .addIndicators({name: "cuadros blancos"}) // add indicators (requires plugin)
+	.addTo(controller);
+//ANIMACION NUK PROCESO INICIO
+//ANIMACION SOLUCIONES
+    var controller_2 = new ScrollMagic.Controller();
+    var tween_2 = gsap.timeline();
+    const tiempo_2 = 2;
+    var val_offset = -150;
+    if(window.innerWidth >= 1920){
+         val_offset = -400;
+    }
+    tween_2.add(TweenMax.to($(".div_productos.p_1"), tiempo_2, {autoAlpha:1}));
+    tween_2.add(TweenMax.to($(".div_productos.p_2"), tiempo_2, {autoAlpha:1}));
+    tween_2.add(TweenMax.to($(".div_productos.p_3"), tiempo_2, {autoAlpha:1}));
+    var scene = new ScrollMagic.Scene({
+			triggerElement: "#soluciones",
+            duration: "100%",
+            offset: val_offset,
+            triggerHook:0
+		})
+	.setTween(tween_2) // trigger a TweenMax.to tween
+	// .addIndicators({name: "cuadros soluciones"}) // add indicators (requires plugin)
+	.addTo(controller_2);
+//ANIMACION SOLUCIONES
+    var screen_width_2 = $( window ).width();
+    $(window).on('resize', function(){
+      console.log(window.innerWidth);
+        if(window.innerWidth < 768){
+            controller_2.destroy(true);
+        }
+    });
+    if(screen_width_2 <= 768){
+        controller_2.destroy(true);
+    }
+//CAMBIO DE IMAGEN DE PRODUCTOS
+var screen_width_2 = $( window ).width();
+    $(window).on('resize', function(){
+      console.log(window.innerWidth);
+      if(window.innerWidth < 768){
+        $("#img_productos").attr("src","imagenes/inicio/productos_mov.svg");
+      }
+      else{
+        $("#img_productos").attr("src","imagenes/inicio/nuk_productos.png");
+      }
+    });
+    if(screen_width_2 <= 768){
+        $("#img_productos").attr("src","imagenes/inicio/productos_mov.svg");
+
+    }else if(screen_width_2 >= 768){
+        $("#img_productos").attr("src","imagenes/inicio/nuk_productos.png");
+
+    }
+</script>
+</html>
